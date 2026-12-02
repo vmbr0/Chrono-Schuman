@@ -39,6 +39,10 @@
     {
       "name": "Statistiques",
       "url": "./statistiques.html"
+    },
+    {
+      "name": "BTS 2027",
+      "url": "./bts.html"
     }
   ]
 }

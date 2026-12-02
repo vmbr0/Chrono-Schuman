@@ -33,3 +33,6 @@ Vues semaine/mois, ajout, annulation et déplacement de cours, réinitialisation
 
 ## V11 — Statistiques
 Statistiques année/mois/semaine, progression, ventilation matière/professeur, heatmap annuelle interactive et comparaison EDT initial/personnalisé. Les heures écoulées sont estimées selon le calendrier et non selon la présence réelle. Les changements et les statistiques sont locaux.
+
+## V12 — BTS 2027
+Compte à rebours des épreuves datées, dates personnalisables, checklist E1–E7, objectifs locaux. CGE 11 mai 2027 9h ; autres dates et fin des cours à confirmer par convocation/lycée. Les compteurs utilisent Europe/Paris.
