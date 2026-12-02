@@ -21,3 +21,6 @@ http://localhost:3000
 GitHub Pages sert le frontend avec horaires embarqués (pas de backend). Pour le mode full-stack, déployer ce dépôt sur Railway ou Render avec `npm install` et `npm start`, ou utiliser le Dockerfile. Le serveur écoute PORT.
 
 Les compteurs sont calculés localement chaque seconde, à partir des horaires API si disponibles. Pas de base de données nécessaire pour une semaine fixe. Les récréations non indiquées et vacances ne sont pas incluses.
+
+## v3
+Récréations 09:55–10:10 et 14:50–15:05 déduites uniquement des créneaux de cours. Les totaux ne comptent que les cours. `npm test` vérifie les limites et les pauses.

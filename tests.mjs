@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {schedule,totals,pauseName} from './assets/schedule.js';
+assert.deepEqual(schedule.map(ls=>ls.reduce((n,l)=>n+l[1]-l[0],0)),[390,275,390,450,225]);
+assert.equal(totals(schedule,2,14*3600+40*60).dayRemaining,155*60);
+assert.equal(totals(schedule,2,14*3600+40*60).weekRemaining,830*60);
+assert.equal(totals(schedule,2,14*3600+50*60).weekRemaining,totals(schedule,2,15*3600+5*60).weekRemaining);
+assert.equal(totals(schedule,2,18*3600).weekRemaining,totals(schedule,3,7*3600).weekRemaining);
+assert.equal(totals(schedule,4,12*3600).weekRemaining,0);
+assert.equal(pauseName(890,905),'Récréation');
+console.log('All tests passed');
