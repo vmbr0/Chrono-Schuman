@@ -25,6 +25,10 @@
   ],
   "shortcuts": [
     {
+      "name": "Workspace",
+      "url": "./workspace.html"
+    },
+    {
       "name": "Mode Focus",
       "url": "./?focus=1"
     },

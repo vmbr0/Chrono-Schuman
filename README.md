@@ -41,3 +41,6 @@ V12.1 : vérification du 2 décembre 2026, BO du 8 octobre 2026. E1 confirmée 1
 
 ## V13 — Comptes Supabase
 Exécuter `supabase/setup.sql` dans SQL Editor. Dans Authentication, activer Email/password et inscriptions, désactiver Confirm email (identifiants techniques pseudo@chrono.example.com, aucun courrier ni récupération automatique). Les utilisateurs sont isolés par RLS. Synchronisation toutes les 15 secondes lorsque Chrono est ouvert, à la reprise de connexion et sur demande. Conflits : dernier changement local par catégorie prioritaire, pas fusion fine. Ne jamais publier la clé secrète ou le mot de passe PostgreSQL. Les comptes restent facultatifs.
+
+## V14 — Student Workspace
+Devoirs, contrôles et rappels locaux, notes normalisées sur 20, coefficients, moyennes, simulateur BTS manuel (non officiel), Kanban de projets/TP et sous-tâches. Sauvegarde via chrono-workspace-v14 dans la table existante, sans migration SQL. Fermer les anciennes versions sur les autres appareils avant utilisation pour éviter une ancienne synchronisation qui écraserait les nouvelles données. Conflits au niveau de la catégorie Workspace, pas fusion individuelle. Alertes seulement lorsque Chrono reste ouvert.

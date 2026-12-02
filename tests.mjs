@@ -18,3 +18,9 @@ assert.throws(()=>validateLessons(k,[[480,600,'sisr'],[590,660,'math']]));assert
 import {statistics,START,END} from './assets/statistics.js';
 import {replaceExceptions as replaceStatsExceptions} from './assets/calendar.js?v=10.1';
 const annual=statistics(START,END,'2026-12-02',12*3600);assert.equal(annual.total,annual.done+annual.left);assert.equal(annual.total,annual.original);assert.equal(Object.values(annual.subjects).reduce((n,x)=>n+x.total,0),annual.total);assert.equal(Object.values(annual.teachers).reduce((n,x)=>n+x.total,0),annual.total);replaceStatsExceptions({'2026-12-02':[]});const edited=statistics(START,END,'2026-12-02',12*3600);assert.equal(annual.total-edited.total,390*60);assert.equal(edited.removed,390*60);assert.equal(edited.modified,1);replaceStatsExceptions({});
+
+import {weighted,averages,parisInstant,dueReminders} from './assets/workspace-model.js';
+assert.equal(weighted([{score:8,max:10,coef:1},{score:10,max:20,coef:2}]),12);
+assert.equal(averages([{subject:'math',score:15,max:20,coef:1},{subject:'eng',score:10,max:20,coef:1}],{math:2,eng:1}).overall,40/3);
+assert.equal(parisInstant('2027-05-11T09:00'),Date.parse('2027-05-11T07:00:00Z'));
+assert.equal(dueReminders({tasks:[{id:'a',due:'2027-05-11T09:00',reminder:60,done:false}]},Date.parse('2027-05-11T06:30:00Z')).length,1);

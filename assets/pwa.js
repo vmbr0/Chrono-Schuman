@@ -1,3 +1,4 @@
+import {loadWorkspace,dueReminders,dueTime} from './workspace-model.js?v=14';
 import {dueEvents} from './alerts.js?v=10.1';
 const $=id=>document.getElementById(id),panel=$('appPanel'),toggle=$('appToggle'),close=$('appClose');
 const supported='Notification' in window;
@@ -23,3 +24,5 @@ const paris=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',year:'numer
 let fired=new Set();try{fired=new Set(JSON.parse(localStorage.getItem('chrono-fired-v9')||'[]'))}catch{}
 function check(){if(!prefs.enabled)return;const p=Object.fromEntries(paris.formatToParts(new Date()).map(x=>[x.type,x.value])),key=p.year+'-'+p.month+'-'+p.day,sec=+p.hour*3600+ +p.minute*60+ +p.second;try{for(const id of JSON.parse(localStorage.getItem('chrono-fired-v9')||'[]'))fired.add(id)}catch{}for(const e of dueEvents(key,sec,prefs)){const tag=key+'-'+e.minute+'-'+e.kind+'-'+e.body;if(fired.has(tag))continue;fired.add(tag);try{localStorage.setItem('chrono-fired-v9',JSON.stringify([...fired].filter(id=>id.startsWith(key))))}catch{}const minutes=Math.ceil((e.minute*60-sec)/60);notify(e.title,e.body+' Dans '+minutes+' min.',tag)}}
 window.addEventListener('storage',e=>{if(e.key==='chrono-alert-v9'&&e.newValue){try{Object.assign(prefs,JSON.parse(e.newValue));status()}catch{}}});document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});check();setInterval(check,1000);
+
+function checkWorkspace(){if(!prefs.enabled)return;const now=Date.now();for(const t of dueReminders(loadWorkspace(),now)){const tag='workspace-'+t.id+'-'+t.due;let seen=[];try{seen=JSON.parse(localStorage.getItem('chrono-workspace-fired-v14')||'[]')}catch{}if(seen.includes(tag))continue;try{localStorage.setItem('chrono-workspace-fired-v14',JSON.stringify([...seen.slice(-499),tag]))}catch{}notify(t.type==='exam'?'Contrôle à venir':'Devoir à rendre',t.title+' · '+new Date(dueTime(t)).toLocaleString('fr-FR',{timeZone:'Europe/Paris',dateStyle:'short',timeStyle:'short'}),tag)}}checkWorkspace();setInterval(checkWorkspace,15000);
