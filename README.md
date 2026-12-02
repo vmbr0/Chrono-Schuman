@@ -24,3 +24,6 @@ Les compteurs sont calculés localement chaque seconde, à partir des horaires A
 
 ## v3
 Récréations 09:55–10:10 et 14:50–15:05 déduites uniquement des créneaux de cours. Les totaux ne comptent que les cours. `npm test` vérifie les limites et les pauses.
+
+## V9 — Application installable
+Manifest, service worker avec cache hors connexion, icônes et alertes de cours réglables. Les alertes sont locales et nécessitent une page Chrono ouverte ; aucun serveur push. Sur iOS, ajouter à l'écran d'accueil depuis Safari pour demander les notifications système si disponibles. Le premier chargement doit être en ligne.
