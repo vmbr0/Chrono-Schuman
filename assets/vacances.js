@@ -1,9 +1,10 @@
+import {formatDuration} from './duration.js?v=7';
 import {periods,shift,remaining,dateLabel} from './calendar.js';
 const $=id=>document.getElementById(id);
 const tz=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
 const pad=n=>String(n).padStart(2,'0');
-const net=n=>Math.floor(n/3600)+'h '+pad(Math.floor(n%3600/60))+'m '+pad(n%60)+'s';
-const wall=n=>{n=Math.max(0,Math.floor(n));return Math.floor(n/86400)+'j '+pad(Math.floor(n%86400/3600))+'h '+pad(Math.floor(n%3600/60))+'m '+pad(n%60)+'s'};
+const net=formatDuration;
+const wall=formatDuration;
 const icons={Toussaint:'🍂',Noël:'❄',Hiver:'🏔',Printemps:'✿',Été:'☀'};
 const events=periods.filter(p=>p.kind==='vacances').map(p=>({...p,departure:shift(p.start,-1)}));
 $('vacations').innerHTML=events.map((p,i)=>'<article class="card vac-card" id="card'+i+'"><div class="between"><span class="eyebrow">'+icons[p.name]+' VACANCES</span><small id="state'+i+'"></small></div><h2>'+p.name+'</h2><div class="vac-meta"><div><small>Départ après les cours</small><strong>'+dateLabel(p.departure)+' · 12h</strong></div><div><small>Reprise</small><strong>'+(p.name==='Été'?'Rentrée suivante':dateLabel(p.end))+'</strong></div></div><small>Heures de cours restantes</small><div class="value" id="net'+i+'"></div><small id="wall'+i+'"></small></article>').join('');

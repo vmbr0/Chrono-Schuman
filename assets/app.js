@@ -1,10 +1,11 @@
+import {formatDuration} from './duration.js?v=7';
 import {periodAt,lessonsAt,shift,weekday,remaining,nextLesson,nextPeriod,dateLabel,holidays} from './calendar.js?v=5';
 import {C as fallbackC,schedule as fallbackSchedule,rawSchedule,totals,pauseName} from './schedule.js';
 let C=fallbackC,schedule=fallbackSchedule;
 try {if(location.hostname.endsWith('.github.io'))throw Error('static hosting');const response=await fetch('./api/schedule',{signal:AbortSignal.timeout(2500)});if(!response.ok)throw Error('offline');const data=await response.json();if(!Array.isArray(data.schedule)||!data.subjects)throw Error('invalid');C=data.subjects;schedule=data.schedule;}catch{console.info('Mode statique : horaires embarqués');}
 const names=['Lundi','Mardi','Mercredi','Jeudi','Vendredi'],$=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0'),hm=n=>pad(Math.floor(n/60))+':'+pad(n%60),set=(id,v)=>$(id).textContent=v,bar=(id,p)=>$(id).style.width=Math.max(0,Math.min(100,p))+'%';
-const fmt=n=>{n=Math.max(0,Math.floor(n));let d=Math.floor(n/86400),h=Math.floor(n%86400/3600),m=Math.floor(n%3600/60);return(d?d+'j ':'')+pad(h)+':'+pad(m)+':'+pad(n%60)};
-const net=n=>{n=Math.max(0,Math.floor(n));return Math.floor(n/3600)+'h '+pad(Math.floor(n%3600/60))+'m '+pad(n%60)+'s'};
+const fmt=formatDuration;
+const net=formatDuration;
 const paris=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'long',year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
 let selected=0,follow=true;
 names.forEach((name,i)=>{let b=document.createElement('button');b.textContent=name.slice(0,3);b.onclick=()=>{selected=i;follow=false;tick()};$('tabs').append(b)});$('today').onclick=()=>{follow=true;tick()};
