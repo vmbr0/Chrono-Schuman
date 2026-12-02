@@ -30,3 +30,6 @@ Manifest, service worker avec cache hors connexion, icônes et alertes de cours 
 
 ## V10 — Calendrier et exceptions
 Vues semaine/mois, ajout, annulation et déplacement de cours, réinitialisation par date. Les exceptions sont stockées dans localStorage et partagées entre les pages du même navigateur, pas entre appareils. Le moteur de calendrier est commun aux compteurs et alertes. Pas de modification pendant les vacances, stages, jours fériés ou week-ends.
+
+## V11 — Statistiques
+Statistiques année/mois/semaine, progression, ventilation matière/professeur, heatmap annuelle interactive et comparaison EDT initial/personnalisé. Les heures écoulées sont estimées selon le calendrier et non selon la présence réelle. Les changements et les statistiques sont locaux.

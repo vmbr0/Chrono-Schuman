@@ -35,6 +35,10 @@
     {
       "name": "Calendrier",
       "url": "./calendrier.html"
+    },
+    {
+      "name": "Statistiques",
+      "url": "./statistiques.html"
     }
   ]
 }
