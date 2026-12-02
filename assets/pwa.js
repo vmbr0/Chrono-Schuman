@@ -1,4 +1,4 @@
-import {dueEvents} from './alerts.js';
+import {dueEvents} from './alerts.js?v=10';
 const $=id=>document.getElementById(id),panel=$('appPanel'),toggle=$('appToggle'),close=$('appClose');
 const supported='Notification' in window;
 let prefs={enabled:false,lead:5,break:true,course:true,day:true};try{Object.assign(prefs,JSON.parse(localStorage.getItem('chrono-alert-v9')||'{}'))}catch{}
@@ -21,5 +21,5 @@ async function notify(title,body,tag){visible(title,body);if(!supported||Notific
 $('testAlert').onclick=async()=>{await permission();await notify('Chrono · Test','Tes alertes sont prêtes.','chrono-test')};
 const paris=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
 let fired=new Set();try{fired=new Set(JSON.parse(localStorage.getItem('chrono-fired-v9')||'[]'))}catch{}
-function check(){if(!prefs.enabled)return;const p=Object.fromEntries(paris.formatToParts(new Date()).map(x=>[x.type,x.value])),key=p.year+'-'+p.month+'-'+p.day,sec=+p.hour*3600+ +p.minute*60+ +p.second;try{for(const id of JSON.parse(localStorage.getItem('chrono-fired-v9')||'[]'))fired.add(id)}catch{}for(const e of dueEvents(key,sec,prefs)){const tag=key+'-'+e.minute+'-'+e.kind;if(fired.has(tag))continue;fired.add(tag);try{localStorage.setItem('chrono-fired-v9',JSON.stringify([...fired].filter(id=>id.startsWith(key))))}catch{}const minutes=Math.ceil((e.minute*60-sec)/60);notify(e.title,e.body+' Dans '+minutes+' min.',tag)}}
+function check(){if(!prefs.enabled)return;const p=Object.fromEntries(paris.formatToParts(new Date()).map(x=>[x.type,x.value])),key=p.year+'-'+p.month+'-'+p.day,sec=+p.hour*3600+ +p.minute*60+ +p.second;try{for(const id of JSON.parse(localStorage.getItem('chrono-fired-v9')||'[]'))fired.add(id)}catch{}for(const e of dueEvents(key,sec,prefs)){const tag=key+'-'+e.minute+'-'+e.kind+'-'+e.body;if(fired.has(tag))continue;fired.add(tag);try{localStorage.setItem('chrono-fired-v9',JSON.stringify([...fired].filter(id=>id.startsWith(key))))}catch{}const minutes=Math.ceil((e.minute*60-sec)/60);notify(e.title,e.body+' Dans '+minutes+' min.',tag)}}
 window.addEventListener('storage',e=>{if(e.key==='chrono-alert-v9'&&e.newValue){try{Object.assign(prefs,JSON.parse(e.newValue));status()}catch{}}});document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});check();setInterval(check,1000);

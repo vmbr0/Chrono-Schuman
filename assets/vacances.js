@@ -1,5 +1,5 @@
 import {formatDuration} from './duration.js?v=7';
-import {periods,shift,remaining,dateLabel} from './calendar.js';
+import {periods,shift,remaining,dateLabel} from './calendar.js?v=10';
 const $=id=>document.getElementById(id);
 const tz=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
 const pad=n=>String(n).padStart(2,'0');

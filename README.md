@@ -27,3 +27,6 @@ Récréations 09:55–10:10 et 14:50–15:05 déduites uniquement des créneaux 
 
 ## V9 — Application installable
 Manifest, service worker avec cache hors connexion, icônes et alertes de cours réglables. Les alertes sont locales et nécessitent une page Chrono ouverte ; aucun serveur push. Sur iOS, ajouter à l'écran d'accueil depuis Safari pour demander les notifications système si disponibles. Le premier chargement doit être en ligne.
+
+## V10 — Calendrier et exceptions
+Vues semaine/mois, ajout, annulation et déplacement de cours, réinitialisation par date. Les exceptions sont stockées dans localStorage et partagées entre les pages du même navigateur, pas entre appareils. Le moteur de calendrier est commun aux compteurs et alertes. Pas de modification pendant les vacances, stages, jours fériés ou week-ends.

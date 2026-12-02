@@ -31,6 +31,10 @@
     {
       "name": "Vacances",
       "url": "./vacances.html"
+    },
+    {
+      "name": "Calendrier",
+      "url": "./calendrier.html"
     }
   ]
 }
