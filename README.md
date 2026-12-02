@@ -36,3 +36,5 @@ Statistiques année/mois/semaine, progression, ventilation matière/professeur, 
 
 ## V12 — BTS 2027
 Compte à rebours des épreuves datées, dates personnalisables, checklist E1–E7, objectifs locaux. CGE 11 mai 2027 9h ; autres dates et fin des cours à confirmer par convocation/lycée. Les compteurs utilisent Europe/Paris.
+
+V12.1 : vérification du 2 décembre 2026, BO du 8 octobre 2026. E1 confirmée 11 mai 2027 de 9 h à 12 h ; ne pas assimiler la CEJM informatique à la CEJM commune. Calendrier SIO à confirmer.
