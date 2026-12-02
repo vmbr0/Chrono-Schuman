@@ -44,3 +44,6 @@ Exécuter `supabase/setup.sql` dans SQL Editor. Dans Authentication, activer Ema
 
 ## V14 — Student Workspace
 Devoirs, contrôles et rappels locaux, notes normalisées sur 20, coefficients, moyennes, simulateur BTS manuel (non officiel), Kanban de projets/TP et sous-tâches. Sauvegarde via chrono-workspace-v14 dans la table existante, sans migration SQL. Fermer les anciennes versions sur les autres appareils avant utilisation pour éviter une ancienne synchronisation qui écraserait les nouvelles données. Conflits au niveau de la catégorie Workspace, pas fusion individuelle. Alertes seulement lorsque Chrono reste ouvert.
+
+## V15 — Ultimate UI/UX
+Navigation mobile à six destinations, palette Ctrl/Cmd+K, dashboard personnalisable (ordre, visibilité, densité et glisser-déposer), widgets Workspace. Les préférences chrono-layout-v15 sont synchronisées via la table existante. Les anciennes versions ouvertes doivent être actualisées. Les flèches permettent de réordonner les widgets sans souris.
