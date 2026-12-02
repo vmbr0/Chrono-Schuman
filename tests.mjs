@@ -24,3 +24,6 @@ assert.equal(weighted([{score:8,max:10,coef:1},{score:10,max:20,coef:2}]),12);
 assert.equal(averages([{subject:'math',score:15,max:20,coef:1},{subject:'eng',score:10,max:20,coef:1}],{math:2,eng:1}).overall,40/3);
 assert.equal(parisInstant('2027-05-11T09:00'),Date.parse('2027-05-11T07:00:00Z'));
 assert.equal(dueReminders({tasks:[{id:'a',due:'2027-05-11T09:00',reminder:60,done:false}]},Date.parse('2027-05-11T06:30:00Z')).length,1);
+
+import {summarize,shiftDay} from './assets/progression-model.js';
+const progress=summarize({tasks:[{done:true,completedOn:'2026-12-01'}],projects:[{status:'done'}],grades:[{}]},{checked:{x:true},completedOn:{x:'2026-12-02'}},{sessions:[{date:'2026-11-30',minutes:30}]},'2026-12-02');assert.equal(progress.xp,106);assert.equal(progress.streak,3);assert.equal(progress.best,3);assert.equal(progress.level,1);assert.equal(shiftDay('2027-01-01',-1),'2026-12-31');

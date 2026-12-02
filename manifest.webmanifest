@@ -25,6 +25,10 @@
   ],
   "shortcuts": [
     {
+      "name": "Progression",
+      "url": "./progression.html"
+    },
+    {
       "name": "Workspace",
       "url": "./workspace.html"
     },

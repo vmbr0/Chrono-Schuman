@@ -50,3 +50,6 @@ Navigation mobile à six destinations, palette Ctrl/Cmd+K, dashboard personnalis
 
 ## V15.5 — Theme Studio
 12 choix de thème (dont automatique), 12 options d'accent (dont original), 3 styles de cartes et 3 fonds. Les préférences utilisent toujours chrono-ui-v8 et la synchronisation existante. Choisir un thème rétablit son accent original ; personnaliser ensuite si souhaité.
+
+## V16 — Progression
+XP recalculés depuis les données actuelles (devoirs 20, projets 60, sous-tâches 5, objectifs BTS 15, notes saisies 5, révision 1 XP/5 min), niveaux de 150 XP, 12 succès, journal manuel, séries datées à partir de V16, Wrapped cumulatif. Les suppressions retirent les XP. Pas de mesure de présence ni de classement public. Les séances sont synchronisées dans chrono-progression-v16, sans SQL. Les anciennes versions doivent être fermées ou actualisées avant synchronisation.
