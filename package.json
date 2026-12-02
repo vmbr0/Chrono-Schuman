@@ -1,12 +1,12 @@
 {
   "name": "chrono-schuman",
-  "version": "15.0.0",
+  "version": "15.5.0",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "check": "node --check server.js && node --check assets/app.js && node --check assets/schedule.js && node --check assets/calendar.js && node --check assets/calendrier.js && node --check sw.js && node --check assets/statistiques.js && node --check assets/statistics.js && node --check assets/bts.js && node --check assets/account.js && node --check assets/workspace.js && node --check assets/workspace-model.js && node --check assets/pwa.js && node --check assets/premium.js",
+    "check": "node --check server.js && node --check assets/app.js && node --check assets/schedule.js && node --check assets/calendar.js && node --check assets/calendrier.js && node --check sw.js && node --check assets/statistiques.js && node --check assets/statistics.js && node --check assets/bts.js && node --check assets/account.js && node --check assets/workspace.js && node --check assets/workspace-model.js && node --check assets/pwa.js && node --check assets/premium.js && node --check assets/ui.js",
     "test": "node tests.mjs"
   },
   "dependencies": {

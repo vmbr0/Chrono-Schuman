@@ -47,3 +47,6 @@ Devoirs, contrôles et rappels locaux, notes normalisées sur 20, coefficients, 
 
 ## V15 — Ultimate UI/UX
 Navigation mobile à six destinations, palette Ctrl/Cmd+K, dashboard personnalisable (ordre, visibilité, densité et glisser-déposer), widgets Workspace. Les préférences chrono-layout-v15 sont synchronisées via la table existante. Les anciennes versions ouvertes doivent être actualisées. Les flèches permettent de réordonner les widgets sans souris.
+
+## V15.5 — Theme Studio
+12 choix de thème (dont automatique), 12 options d'accent (dont original), 3 styles de cartes et 3 fonds. Les préférences utilisent toujours chrono-ui-v8 et la synchronisation existante. Choisir un thème rétablit son accent original ; personnaliser ensuite si souhaité.
