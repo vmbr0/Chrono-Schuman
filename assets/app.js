@@ -1,5 +1,5 @@
 import {formatDuration} from './duration.js?v=7';
-import {periodAt,lessonsAt,shift,weekday,remaining,nextLesson,nextPeriod,dateLabel,holidays} from './calendar.js?v=10';
+import {periodAt,lessonsAt,shift,weekday,remaining,nextLesson,nextPeriod,dateLabel,holidays} from './calendar.js?v=10.1';
 import {C as fallbackC,schedule as fallbackSchedule,rawSchedule,totals,pauseName} from './schedule.js';
 let C=fallbackC,schedule=fallbackSchedule;
 try {if(location.hostname.endsWith('.github.io'))throw Error('static hosting');const response=await fetch('./api/schedule',{signal:AbortSignal.timeout(2500)});if(!response.ok)throw Error('offline');const data=await response.json();if(!Array.isArray(data.schedule)||!data.subjects)throw Error('invalid');C=data.subjects;schedule=data.schedule;}catch{console.info('Mode statique : horaires embarqués');}

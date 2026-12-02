@@ -1,4 +1,4 @@
-import {dueEvents} from './alerts.js?v=10';
+import {dueEvents} from './alerts.js?v=10.1';
 const $=id=>document.getElementById(id),panel=$('appPanel'),toggle=$('appToggle'),close=$('appClose');
 const supported='Notification' in window;
 let prefs={enabled:false,lead:5,break:true,course:true,day:true};try{Object.assign(prefs,JSON.parse(localStorage.getItem('chrono-alert-v9')||'{}'))}catch{}

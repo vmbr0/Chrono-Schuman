@@ -6,7 +6,23 @@ export const periods=[
 {kind:'vacances',name:'Hiver',start:'2027-02-20',end:'2027-03-08'},
 {kind:'vacances',name:'Printemps',start:'2027-04-17',end:'2027-05-03'},
 {kind:'vacances',name:'Été',start:'2027-07-03',end:'2027-09-01'}];
-export const holidays=['2026-11-11','2027-03-26','2027-03-29','2027-05-01','2027-05-06','2027-05-07','2027-05-08','2027-05-17'];
+export const holidayNames={
+  "2026-11-01": "Toussaint (férié)",
+  "2026-11-11": "Armistice de 1918",
+  "2026-12-25": "Noël",
+  "2026-12-26": "Saint-Étienne",
+  "2027-01-01": "Jour de l’an",
+  "2027-03-26": "Vendredi saint",
+  "2027-03-29": "Lundi de Pâques",
+  "2027-05-01": "Fête du Travail",
+  "2027-05-06": "Ascension",
+  "2027-05-08": "Victoire de 1945",
+  "2027-05-17": "Lundi de Pentecôte",
+  "2027-07-14": "Fête nationale",
+  "2027-08-15": "Assomption"
+};
+export const schoolClosures={'2027-05-07':'Pont de l’Ascension','2027-05-08':'Pont de l’Ascension'};
+export const holidays=[...new Set([...Object.keys(holidayNames),...Object.keys(schoolClosures)])];
 const date=x=>new Date(x+'T00:00:00Z');
 export const shift=(key,n)=>{let d=date(key);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 export const weekday=key=>(date(key).getUTCDay()+6)%7;

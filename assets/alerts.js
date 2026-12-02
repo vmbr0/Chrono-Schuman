@@ -1,4 +1,4 @@
-import {lessonsAt} from './calendar.js?v=10';
+import {lessonsAt} from './calendar.js?v=10.1';
 import {C,pauseName} from './schedule.js';
 export function eventsFor(key){
  const lessons=lessonsAt(key);
