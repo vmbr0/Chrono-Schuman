@@ -38,3 +38,6 @@ Statistiques année/mois/semaine, progression, ventilation matière/professeur, 
 Compte à rebours des épreuves datées, dates personnalisables, checklist E1–E7, objectifs locaux. CGE 11 mai 2027 9h ; autres dates et fin des cours à confirmer par convocation/lycée. Les compteurs utilisent Europe/Paris.
 
 V12.1 : vérification du 2 décembre 2026, BO du 8 octobre 2026. E1 confirmée 11 mai 2027 de 9 h à 12 h ; ne pas assimiler la CEJM informatique à la CEJM commune. Calendrier SIO à confirmer.
+
+## V13 — Comptes Supabase
+Exécuter `supabase/setup.sql` dans SQL Editor. Dans Authentication, activer Email/password et inscriptions, désactiver Confirm email (identifiants techniques pseudo@chrono.example.com, aucun courrier ni récupération automatique). Les utilisateurs sont isolés par RLS. Synchronisation toutes les 15 secondes lorsque Chrono est ouvert, à la reprise de connexion et sur demande. Conflits : dernier changement local par catégorie prioritaire, pas fusion fine. Ne jamais publier la clé secrète ou le mot de passe PostgreSQL. Les comptes restent facultatifs.
